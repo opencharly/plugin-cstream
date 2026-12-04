@@ -93,8 +93,7 @@ credential from STDIN) does not have this property and must not grow it.
 - `candy/plugin-cstream/params/cue_types_gen.go` — the generated params struct.
 - `candy/plugin-cstream/cmd/serve/main.go` — the out-of-process entrypoint.
 - `candy/plugin-cstream/schema_contract_test.go` — the CUE↔Go drift tests.
-- `CHANGELOG/` — per-CalVer release history.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 
 ## Related
 
