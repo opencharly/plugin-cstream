@@ -36,7 +36,8 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 
 // NewMeta advertises verb:cstream plus the plugin's self-contained CUE schema.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.242.0800",
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "verb", Word: "cstream", InputDef: "#CstreamInput"}},
-		schemaFS)
+		schemaFS,
+	)
 }
