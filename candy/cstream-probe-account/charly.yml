@@ -4,8 +4,8 @@ cstream-probe-account:
             BED FIXTURE ONLY -- never composed into a shipped box.
 
             A login gate needs an account whose password is known, and it must be
-            THIS container's own runtime account. Both halves are forced by measured
-            behaviour, not preference:
+            THIS container's own runtime account. Both halves are forced by how
+            authentication works, not by preference:
 
             - pam_unix delegates to the setuid helper `unix_chkpwd` whenever euid is
               not 0, and that helper only ever verifies the CALLING user's own
@@ -16,8 +16,8 @@ cstream-probe-account:
               than no gate at all.
             - a rootless pod execs as uid 1000 with an empty capability set, so
               `useradd` at runtime fails ("cannot lock /etc/passwd") and no amount of
-              cap_add fixes the euid test above (measured: CAP_DAC_READ_SEARCH makes
-              /etc/shadow readable and pam_unix still uses the helper).
+              cap_add fixes the euid test above: CAP_DAC_READ_SEARCH makes
+              /etc/shadow readable and pam_unix still uses the helper.
 
             So the fixture sets a password on the account the bed already runs as,
             at BUILD time where steps run as root. Cross-user authentication -- what
