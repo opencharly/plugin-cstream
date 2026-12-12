@@ -110,12 +110,11 @@ type CstreamInput struct {
 	// failure mode it exists to catch.
 	Artifact string `yaml:"artifact,omitempty" json:"artifact,omitempty"`
 
-	// The artifact VALIDATORS. These are not general #Op modifiers -- they left
-	// core #Op in the schema-compaction cutover, so every verb that writes an
-	// artifact declares its own (plugin-wl carries the same four). Without them
-	// declared here an authored step fails host validation with
-	// `#CstreamInput.artifact_min_bytes: field not allowed`, which is how this
-	// omission was found.
+	// The artifact VALIDATORS. These are not general #Op modifiers: core #Op
+	// does not carry them, so every verb that writes an artifact declares its
+	// own (plugin-wl carries the same four). Without them declared here an
+	// authored step fails host validation with
+	// `#CstreamInput.artifact_min_bytes: field not allowed`.
 	//
 	// artifact_not_uniform is the one that matters: a stream that negotiates and
 	// then sends a black or placeholder frame is precisely the failure this method
