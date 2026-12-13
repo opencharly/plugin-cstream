@@ -4,7 +4,8 @@ Standalone plugin repo for the `cstream:` check verb (`verb:cstream`) — the pr
 that can only be answered from the **stream** side of a cstream deployment. The
 plugin is a Go module at `candy/plugin-cstream/` (module path
 `github.com/opencharly/plugin-cstream/candy/plugin-cstream`). A root
-`charly.yml` carries `discover: - path: candy`, so `charly box validate` at the repo
+`charly.yml` carries `discover: - path: candy` and, in `plugin:`,
+the plugins its documents use, so `charly box validate` at the repo
 root scans every candy in `candy/` and gates all of them (opencharly/charly#459).
 
 This repo has **no `skill:` entity** in its candy manifest, so there is no dedicated
